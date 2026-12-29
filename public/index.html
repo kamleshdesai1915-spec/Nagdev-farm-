@@ -1,55 +1,188 @@
-
 <!DOCTYPE html>
 <html lang="gu">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nagdev Farm</title>
+<title>Nagdev Farm Varnoda</title>
 <style>
-body{margin:0;font-family:Arial;background:#eaf7e9;color:#174b24;text-align:center}
-header{background:#176b32;color:white;padding:22px}
-.box{background:white;margin:15px;padding:20px;border-radius:15px}
-input,select{width:90%;padding:12px;margin:7px;border:1px solid #aaa;border-radius:8px;box-sizing:border-box}
-button{background:#198b40;color:white;padding:13px 22px;border:0;border-radius:9px;font-size:17px;margin:8px}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f2f7f1;
+ color:#183c25;
+}
+header{
+ background:linear-gradient(135deg,#064b25,#20a653);
+ color:white;padding:22px 16px;
+ border-radius:0 0 25px 25px;
+}
+.brand{font-size:25px;font-weight:bold}
+header p{margin-bottom:0}
+.search{margin-top:17px;width:100%;padding:14px;
+ border:0;border-radius:12px;font-size:16px}
+nav{
+ display:flex;justify-content:space-around;
+ background:white;padding:15px 3px;
+ position:sticky;top:0;z-index:2;
+ box-shadow:0 2px 8px #0001;
+}
+nav a{color:#176b32;text-decoration:none;font-weight:bold}
+h2{margin:20px 15px 10px}
+.banner{
+ margin:15px;padding:22px;border-radius:18px;
+ color:white;background:linear-gradient(135deg,#116b32,#4cae53);
+}
+.banner h2{margin:0 0 8px}
+.card{
+ margin:15px;background:white;padding:12px;
+ border-radius:17px;box-shadow:0 3px 12px #0001;
+}
+video{
+ width:100%;background:#111;
+ border-radius:12px;max-height:240px;
+}
+.title{font-size:18px;font-weight:bold;margin:12px 3px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{
+ background:#168b40;color:white;border:0;
+ border-radius:10px;padding:11px 15px;
+ font-size:15px;cursor:pointer;
+}
+.upload{
+ margin:15px;background:white;padding:18px;
+ border-radius:17px;
+}
+input{
+ width:100%;padding:13px;margin:8px 0;
+ border:1px solid #cbd8ca;border-radius:10px;
+ font-size:15px;
+}
+footer{
+ background:#075329;color:white;text-align:center;
+ padding:22px;margin-top:25px;
+}
+.small{font-size:13px;color:#687b6c}
 </style>
 </head>
 <body>
+
 <header>
-<h1>🚜 Nagdev Farm 🌾</h1>
-<p>Varnoda | સમગ્ર ગુજરાત</p>
-<p>ખેડૂતની સેવા એ જ અમારો ધ્યેય</p>
+<div class="brand">🌾 NAGDEV FARM</div>
+<h2 style="color:white;margin:12px 0">VARNODA VIDEOS 🚜</h2>
+<p>ખેતીના વીડિયો હવે એક જ જગ્યાએ!</p>
+<input class="search" id="search"
+placeholder="🔍 વીડિયો શોધો..." oninput="searchVideos()">
 </header>
 
-<div class="box">
-<h2>👨‍🌾 ખેડૂત રજિસ્ટ્રેશન</h2>
-<form onsubmit="sendFarmer(event)">
-<input id="name" placeholder="ખેડૂતનું નામ" required>
-<input id="phone" type="tel" placeholder="મોબાઇલ નંબર" required>
-<input id="village" placeholder="ગામનું નામ" required>
-<input id="district" placeholder="જિલ્લો" required>
-<input id="land" placeholder="જમીન (વીઘા)">
-<button type="submit">રજિસ્ટ્રેશન કરો</button>
-</form>
+<nav>
+<a href="#home">🏠 Home</a>
+<a href="#videos">🎬 Videos</a>
+<a href="#upload">⬆️ Upload</a>
+</nav>
+
+<section id="home">
+<div class="banner">
+<h2>ખેડૂત ભાઈઓનું સ્વાગત છે!</h2>
+<p>ટ્રેક્ટર • ખેતી • ગામડું • મશીનરી</p>
+</div>
+</section>
+
+<h2 id="videos">🎬 નવા વીડિયો</h2>
+<div id="videoList">
+<div class="card">
+<div class="title">🌱 Nagdev Farm માં આપનું સ્વાગત</div>
+<p>અમારી વીડિયો ચેનલમાં આપનું સ્વાગત છે.</p>
+</div>
 </div>
 
-<div class="box">
-<h2>🚜 ટ્રેક્ટર બુકિંગ</h2>
-<p>ટ્રેક્ટર અને ખેતીનાં સાધનો ભાડે મેળવો.</p>
-<button onclick="window.open('https://wa.me/919726471170','_blank')">
-WhatsApp સંપર્ક
-</button>
-</div>
+<section id="upload" class="upload">
+<h2 style="margin:0 0 12px">⬆️ વીડિયો ઉમેરો</h2>
+<input type="text" id="videoTitle"
+placeholder="વીડિયાનું નામ લખો">
+<input type="file" id="videoFile" accept="video/*">
+<button onclick="addVideo()">વીડિયો ઉમેરો</button>
+<p class="small">આ ડેમોમાં પસંદ કરેલો વીડિયો આ જ ડિવાઇસ પર દેખાશે. ઓનલાઇન બધા લોકો માટે અપલોડ કરવા સર્વર જરૂરી છે.</p>
+</section>
+
+<footer>
+<h3>🌾 Nagdev Farm Varnoda</h3>
+<p>ખેડૂતની સેવા એ જ અમારો ધ્યેય ❤️</p>
+</footer>
 
 <script>
-function sendFarmer(e){
-e.preventDefault();
-let n=document.getElementById('name').value;
-let p=document.getElementById('phone').value;
-let v=document.getElementById('village').value;
-let d=document.getElementById('district').value;
-let l=document.getElementById('land').value;
-let msg="ખેડૂત રજિસ્ટ્રેશન%0Aનામ: "+encodeURIComponent(n)+"%0Aમોબાઇલ: "+encodeURIComponent(p)+"%0Aગામ: "+encodeURIComponent(v)+"%0Aજિલ્લો: "+encodeURIComponent(d)+"%0Aજમીન: "+encodeURIComponent(l);
-window.open("https://wa.me/919726471170?text="+msg,"_blank");
+let videos=[];
+
+function addVideo(){
+ const title=document.getElementById("videoTitle").value.trim();
+ const file=document.getElementById("videoFile").files[0];
+
+ if(!title || !file){
+  alert("વીડિયાનું નામ અને ફાઇલ પસંદ કરો.");
+  return;
+ }
+ if(!file.type.startsWith("video/")){
+  alert("કૃપા કરીને વીડિયો ફાઇલ પસંદ કરો.");
+  return;
+ }
+
+ const url=URL.createObjectURL(file);
+ videos.unshift({title,url});
+ showVideos();
+ document.getElementById("videoTitle").value="";
+ document.getElementById("videoFile").value="";
+}
+
+function showVideos(){
+ const list=document.getElementById("videoList");
+ list.innerHTML="";
+ videos.forEach((v,i)=>{
+  const card=document.createElement("div");
+  card.className="card";
+
+  const title=document.createElement("div");
+  title.className="title";
+  title.textContent=v.title;
+
+  const player=document.createElement("video");
+  player.src=v.url;
+  player.controls=true;
+  player.playsInline=true;
+
+  const actions=document.createElement("div");
+  actions.className="actions";
+
+  const like=document.createElement("button");
+  like.textContent="❤️ Like 0";
+  let count=0;
+  like.onclick=()=>{
+   count++;
+   like.textContent="❤️ Like "+count;
+  };
+
+  const share=document.createElement("button");
+  share.textContent="↗️ Share";
+  share.onclick=async()=>{
+   try{
+    if(navigator.share){
+     await navigator.share({title:v.title,url:v.url});
+    }else{
+     alert("આ વીડિયો લિંક ફક્ત આ ડિવાઇસ પર ઉપલબ્ધ છે.");
+    }
+   }catch(e){}
+  };
+
+  actions.append(like,share);
+  card.append(title,player,actions);
+  list.append(card);
+ });
+}
+
+function searchVideos(){
+ const q=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll("#videoList .card").forEach(card=>{
+  card.style.display=card.innerText.toLowerCase().includes(q)?"block":"none";
+ });
 }
 </script>
 </body>
