@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="gu">
 <head>
@@ -5,60 +6,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nagdev Farm</title>
 <style>
-body {
-  margin: 0;
-  font-family: Arial;
-  background: #eaf7e9;
-  color: #174b24;
-  text-align: center;
-}
-header {
-  background: #176b32;
-  color: white;
-  padding: 25px;
-}
-.box {
-  background: white;
-  margin: 18px;
-  padding: 22px;
-  border-radius: 15px;
-  box-shadow: 0 3px 10px #bbb;
-}
-button {
-  background: #198b40;
-  color: white;
-  padding: 14px 25px;
-  border: 0;
-  border-radius: 9px;
-  font-size: 17px;
-}
+body{margin:0;font-family:Arial;background:#eaf7e9;color:#174b24;text-align:center}
+header{background:#176b32;color:white;padding:22px}
+.box{background:white;margin:15px;padding:20px;border-radius:15px}
+input,select{width:90%;padding:12px;margin:7px;border:1px solid #aaa;border-radius:8px;box-sizing:border-box}
+button{background:#198b40;color:white;padding:13px 22px;border:0;border-radius:9px;font-size:17px;margin:8px}
 </style>
 </head>
 <body>
-
 <header>
 <h1>🚜 Nagdev Farm 🌾</h1>
-<p>Varnoda</p>
+<p>Varnoda | સમગ્ર ગુજરાત</p>
+<p>ખેડૂતની સેવા એ જ અમારો ધ્યેય</p>
 </header>
 
 <div class="box">
-<h2>ખેડૂત ભાઈઓનું સ્વાગત છે</h2>
-<p>ખેતી માટે ટ્રેક્ટર ભાડે મળશે.</p>
+<h2>👨‍🌾 ખેડૂત રજિસ્ટ્રેશન</h2>
+<form onsubmit="sendFarmer(event)">
+<input id="name" placeholder="ખેડૂતનું નામ" required>
+<input id="phone" type="tel" placeholder="મોબાઇલ નંબર" required>
+<input id="village" placeholder="ગામનું નામ" required>
+<input id="district" placeholder="જિલ્લો" required>
+<input id="land" placeholder="જમીન (વીઘા)">
+<button type="submit">રજિસ્ટ્રેશન કરો</button>
+</form>
 </div>
 
 <div class="box">
-<h2>🚜 ટ્રેક્ટર ભાડે બુક કરો</h2>
-<p>જમીન ખેડવા અને ખેતીના કામ માટે.</p>
-
-<button onclick="window.open('https://wa.me/919726471170?text=નમસ્તે%2C%20મારે%20Nagdev%20Farm%20માં%20ટ્રેક્ટર%20બુક%20કરાવવું%20છે.','_blank')">
-બુકિંગ માટે સંપર્ક કરો
+<h2>🚜 ટ્રેક્ટર બુકિંગ</h2>
+<p>ટ્રેક્ટર અને ખેતીનાં સાધનો ભાડે મેળવો.</p>
+<button onclick="window.open('https://wa.me/919726471170','_blank')">
+WhatsApp સંપર્ક
 </button>
 </div>
 
-<div class="box">
-<h2>🌱 Nagdev Farm</h2>
-<p>ખેડૂતની સેવા એ જ અમારો ધ્યેય.</p>
-</div>
-
+<script>
+function sendFarmer(e){
+e.preventDefault();
+let n=document.getElementById('name').value;
+let p=document.getElementById('phone').value;
+let v=document.getElementById('village').value;
+let d=document.getElementById('district').value;
+let l=document.getElementById('land').value;
+let msg="ખેડૂત રજિસ્ટ્રેશન%0Aનામ: "+encodeURIComponent(n)+"%0Aમોબાઇલ: "+encodeURIComponent(p)+"%0Aગામ: "+encodeURIComponent(v)+"%0Aજિલ્લો: "+encodeURIComponent(d)+"%0Aજમીન: "+encodeURIComponent(l);
+window.open("https://wa.me/919726471170?text="+msg,"_blank");
+}
+</script>
 </body>
 </html>
