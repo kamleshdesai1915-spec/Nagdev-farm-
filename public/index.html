@@ -1,226 +1,90 @@
-
 <!DOCTYPE html>
 <html lang="gu">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#087b32">
-<title>Nagdev Farm Varnoda</title>
+<title>NAGDEV FARM VARNODA</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#eff8ed;color:#193b24}
-header{background:linear-gradient(135deg,#064b25,#159447);color:white;text-align:center;padding:25px 10px}
-header h1{font-size:29px;margin:5px}
-nav{display:flex;justify-content:space-around;background:#064b25;padding:14px 2px;position:sticky;top:0;z-index:5}
-nav a{color:white;text-decoration:none;font-size:12px}
-.hero{margin:15px;padding:30px 12px;text-align:center;border-radius:18px;background:linear-gradient(135deg,#a7e875,#e4f8d4)}
-section{background:white;margin:15px;padding:18px;border-radius:15px;box-shadow:0 2px 8px #0001}
-h2{color:#087b32}
-.btn{background:#087b32;color:white;border:0;border-radius:9px;padding:12px 17px;margin:5px 0;cursor:pointer;font-size:15px}
-input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
-video{width:100%;border-radius:10px;margin-top:10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.item{background:#e8f6e6;padding:20px 5px;text-align:center;border-radius:12px;font-weight:bold}
-.ad{background:#f2f2f2;border:1px dashed #aaa;text-align:center;padding:22px}
-.pending{background:#fff5dc;padding:12px;border-radius:10px;margin:10px 0}
-footer{background:#064b25;color:white;text-align:center;padding:25px}
-footer h2{color:white}
+:root{--green:#087b32;--dark:#064b25;--light:#eff8ed}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:#193b24}
+header{background:linear-gradient(135deg,var(--dark),#159447);color:white;text-align:center;padding:22px 12px}
+header h1{margin:5px;font-size:28px}header p{margin:6px}
+.lang{position:absolute;right:10px;top:10px;background:white;color:var(--dark);border:0;border-radius:8px;padding:8px;font-weight:bold}
+nav{display:flex;gap:8px;overflow:auto;background:var(--dark);padding:12px;position:sticky;top:0;z-index:5}
+nav a{color:white;text-decoration:none;white-space:nowrap;font-size:13px}
+.hero{margin:14px;padding:25px 12px;text-align:center;border-radius:18px;background:linear-gradient(135deg,#a7e875,#e4f8d4)}
+section{background:white;margin:14px;padding:16px;border-radius:15px;box-shadow:0 2px 8px #0001}
+h2{color:var(--green);font-size:21px}.btn{background:var(--green);color:white;border:0;border-radius:9px;padding:11px 15px;margin:5px 3px;cursor:pointer;font-size:14px}
+input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-size:15px;background:white}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tile{background:#e8f6e6;padding:15px 5px;text-align:center;border-radius:12px;font-weight:bold;cursor:pointer;border:1px solid #cce8c8}
+.tile small{display:block;font-weight:normal;margin-top:5px}
+.card{border:1px solid #dcebd9;background:#fbfffa;padding:12px;border-radius:12px;margin:12px 0}
+video{width:100%;border-radius:10px;margin-top:8px;background:#111;max-height:360px}
+.muted{color:#617466;font-size:13px}.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.comment{border-top:1px solid #e5eee3;padding:7px 0;font-size:14px}
+footer{background:var(--dark);color:white;text-align:center;padding:22px;margin-top:20px}
+.hidden{display:none!important}.tag{display:inline-block;background:#e4f4e2;color:#075b2a;border-radius:20px;padding:5px 9px;margin:3px;font-size:12px}
 </style>
 </head>
 <body>
-
 <header>
-<h1>🌾 NAGDEV FARM</h1>
-<p>ખેડૂતનો સાથી • ખેતીનો વિકાસ</p>
-<p>📍 Varnoda</p>
+<button class="lang" id="langBtn" onclick="toggleLang()">હિન્દી</button>
+<h1>🌾 NAGDEV FARM</h1><p id="tagline">ખેડૂતનો સાથી • ખેતીનો વિકાસ</p><p>📍 Varnoda</p>
 </header>
-
 <nav>
-<a href="#home">🏠 હોમ</a>
-<a href="#upload">🎥 વીડિયો</a>
-<a href="#tractor">🚜 ટ્રેક્ટર</a>
-<a href="#admin">👨‍💼 Admin</a>
+<a href="#home" data-gu="🏠 હોમ" data-hi="🏠 होम">🏠 હોમ</a>
+<a href="#videos" data-gu="🎥 વીડિયો" data-hi="🎥 वीडियो">🎥 વીડિયો</a>
+<a href="#companies" data-gu="🚜 કંપનીઓ" data-hi="🚜 कंपनियाँ">🚜 કંપનીઓ</a>
+<a href="#delivery" data-gu="🎉 ડિલિવરી" data-hi="🎉 डिलीवरी">🎉 ડિલિવરી</a>
+<a href="#details" data-gu="📋 ટ્રેક્ટર માહિતી" data-hi="📋 ट्रैक्टर जानकारी">📋 ટ્રેક્ટર માહિતી</a>
+<a href="#profile" data-gu="👤 લોગિન" data-hi="👤 लॉगिन">👤 લોગિન</a>
 </nav>
+<div class="hero" id="home"><h2 id="welcome">જય કિસાન 🚜</h2><p id="heroText">ખેડૂતો માટે એક નવી ડિજિટલ દુનિયા!</p><a href="#upload"><button class="btn" id="uploadJump">વીડિયો અપલોડ</button></a></div>
 
-<div class="hero" id="home">
-<h2>જય કિસાન 🚜</h2>
-<p>ખેડૂતો માટે એક નવી ડિજિટલ દુનિયા!</p>
-<a href="#upload"><button class="btn">વીડિયો અપલોડ</button></a>
-</div>
-
-<section>
-<h2>🌱 અમારી સુવિધાઓ</h2>
-<div class="grid">
-<div class="item">🎥<br>વીડિયો</div>
-<div class="item">🚜<br>ટ્રેક્ટર ભાડે</div>
-<div class="item">🌾<br>ખેતી માહિતી</div>
-<div class="item">📢<br>જાહેરાત</div>
-</div>
+<section id="profile"><h2 id="profileTitle">👤 ખેડૂત લોગિન / પ્રોફાઇલ</h2>
+<div id="loginBox"><input id="userName" placeholder="ખેડૂતનું પૂરું નામ"><input id="userVillage" placeholder="ગામનું નામ"><button class="btn" onclick="loginUser()" id="loginBtn">લોગિન કરો</button><p class="muted" id="loginNote">નામ અને ગામથી સરળ લોગિન. OTP નથી.</p></div>
+<div id="profileBox" class="hidden"><p id="profileInfo"></p><button class="btn" onclick="logoutUser()" id="logoutBtn">લોગઆઉટ</button></div>
 </section>
 
-<section id="upload">
-<h2>🎥 ખેડૂત વીડિયો મોકલો</h2>
-<p>તમારો વીડિયો મંજૂરી માટે મોકલો.</p>
-<input id="farmer" placeholder="ખેડૂતનું નામ">
-<input id="village" placeholder="ગામનું નામ">
-<input type="file" id="videoFile" accept="video/*">
-<button class="btn" onclick="submitVideo()">મંજૂરી માટે મોકલો</button>
-<p id="uploadStatus"></p>
+<section id="upload"><h2 id="uploadTitle">🎥 વીડિયો અપલોડ કરો</h2><p id="uploadHelp">લોગિન કર્યા પછી વીડિયો પસંદ કરો અને કંપની પસંદ કરો.</p>
+<select id="companySelect"></select><input type="file" id="videoFile" accept="video/*"><input id="videoCaption" placeholder="વીડિયો વિશે લખો (વૈકલ્પિક)"><button class="btn" onclick="addVideo()" id="postBtn">વીડિયો પોસ્ટ કરો</button><p class="muted" id="uploadStatus">નોંધ: આ ડેમો વર્ઝનમાં વીડિયો ફક્ત આ બ્રાઉઝરમાં જ દેખાય છે.</p>
 </section>
 
-<section>
-<h2>🌾 મંજૂર થયેલા વીડિયો</h2>
-<div id="approved">
-<p>હજુ કોઈ વીડિયો મંજૂર થયો નથી.</p>
-</div>
+<section id="videos"><h2 id="feedTitle">🌾 બધા વીડિયો</h2><div id="feed"><p class="muted">હજુ કોઈ વીડિયો પોસ્ટ થયો નથી.</p></div></section>
+
+<section id="companies"><h2 id="companyTitle">🚜 ટ્રેક્ટર કંપની પ્રમાણે વીડિયો</h2><div class="grid" id="companyGrid"></div></section>
+
+<section id="delivery"><h2 id="deliveryTitle">🎉 Demo Delivery</h2><p id="deliveryHelp">નવા ટ્રેક્ટરની ડિલિવરીના ફોટા અથવા વીડિયો શેર કરો.</p>
+<input id="deliveryFarmer" placeholder="ખેડૂતનું નામ"><input id="deliveryVillage" placeholder="ગામ"><input id="deliveryModel" placeholder="કંપની અને મોડલ"><input type="file" id="deliveryFile" accept="image/*,video/*"><button class="btn" onclick="addDelivery()" id="deliveryBtn">ડિલિવરી પોસ્ટ કરો</button><div id="deliveryFeed"></div>
 </section>
 
-<section id="admin">
-<h2>🔐 Admin Panel</h2>
-<p>Admin: Kamlesh Kurshibhai Kalotra</p>
-<input id="adminPass" type="password" placeholder="Admin પાસવર્ડ">
-<button class="btn" onclick="login()">Admin ખોલો</button>
-<div id="adminArea" hidden>
-<h3>મંજૂરી માટેના વીડિયો</h3>
-<div id="pendingList"></div>
-</div>
-</section>
+<section id="details"><h2 id="detailsTitle">📋 Tractor Details</h2><input id="tractorCompany" placeholder="કંપની"><input id="tractorModel" placeholder="મોડલ"><input id="tractorHp" placeholder="HP"><select id="tractorDrive"><option value="2WD">2WD</option><option value="4WD">4WD</option></select><textarea id="tractorInfo" placeholder="બીજી માહિતી"></textarea><button class="btn" onclick="addTractor()" id="tractorBtn">માહિતી ઉમેરો</button><div id="tractorFeed"></div></section>
 
-<section id="tractor">
-<h2>🚜 ટ્રેક્ટર ભાડે</h2>
-<input id="tname" placeholder="તમારું નામ">
-<input id="tvillage" placeholder="ગામનું નામ">
-<input id="phone" placeholder="મોબાઇલ નંબર" type="tel">
-<textarea id="details" placeholder="ટ્રેક્ટરની વિગતો અને જરૂરિયાત"></textarea>
-<button class="btn" onclick="tractorRequest()">વિગતો મોકલો</button>
-</section>
-
-<section>
-<h2>💰 જાહેરાત</h2>
-<div class="ad">
-📢 જાહેરાત અહીં દેખાશે.
-<p>AdMob જોડવાનું બાકી છે.</p>
-</div>
-</section>
-
-<section>
-<h2>📞 સંપર્ક</h2>
-<p>Nagdev Farm Varnoda</p>
-</section>
-
-<footer>
-<h2>🌾 NAGDEV FARM</h2>
-<p>Created & Managed By</p>
-<h3>Kamlesh Kurshibhai Kalotra</h3>
-<p>Founder – Nagdev Farm Varnoda</p>
-<p>© 2026 Nagdev Farm</p>
-<p>જય કિસાન 🇮🇳</p>
-</footer>
-
+<section><h2 id="safetyTitle">🛡️ સુરક્ષા અને ફરિયાદ</h2><p id="safetyText">અયોગ્ય અથવા ખોટા કન્ટેન્ટની જાણ કરવા માટે જવાબદાર સંચાલકનો સંપર્ક કરો. જાહેર વીડિયો મૂકતા પહેલાં અન્ય લોકોની મંજૂરી લો.</p></section>
+<footer><h2>🌾 NAGDEV FARM</h2><p>Created & Managed By</p><strong>Kamlesh Kurshibhai Kalotra</strong><p>Varnoda • © 2026</p>જય કિસાન 🇮🇳</footer>
 <script>
-let pending=[];
-let approved=[];
-
-function submitVideo(){
- const name=document.getElementById("farmer").value.trim();
- const village=document.getElementById("village").value.trim();
- const file=document.getElementById("videoFile").files[0];
-
- if(!name||!village||!file){
-  alert("નામ, ગામ અને વીડિયો પસંદ કરો.");
-  return;
- }
- if(file.size>50*1024*1024){
-  alert("વીડિયો 50 MB થી નાનો પસંદ કરો.");
-  return;
- }
-
- pending.push({
-  name:name,
-  village:village,
-  url:URL.createObjectURL(file),
-  file:file
- });
-
- document.getElementById("uploadStatus").innerText=
- "તમારો વીડિયો Admin ની મંજૂરી માટે તૈયાર થયો છે.";
- document.getElementById("farmer").value="";
- document.getElementById("village").value="";
- document.getElementById("videoFile").value="";
-}
-
-function login(){
- const pass=document.getElementById("adminPass").value;
- if(pass==="CHANGE_THIS_PASSWORD"){
-  document.getElementById("adminArea").hidden=false;
-  showPending();
- }else{
-  alert("ખોટો પાસવર્ડ.");
- }
-}
-
-function showPending(){
- const list=document.getElementById("pendingList");
- list.innerHTML="";
- pending.forEach((v,i)=>{
-  const div=document.createElement("div");
-  div.className="pending";
-  const title=document.createElement("p");
-  title.textContent=v.name+" - "+v.village;
-  const video=document.createElement("video");
-  video.src=v.url;
-  video.controls=true;
-  const yes=document.createElement("button");
-  yes.className="btn";
-  yes.textContent="મંજૂર કરો";
-  yes.onclick=()=>approve(i);
-  const no=document.createElement("button");
-  no.className="btn";
-  no.textContent="નકારો";
-  no.onclick=()=>reject(i);
-  div.append(title,video,yes,no);
-  list.appendChild(div);
- });
- if(!pending.length)list.textContent="હાલ કોઈ વીડિયો નથી.";
-}
-
-function approve(i){
- approved.push(pending[i]);
- pending.splice(i,1);
- showPending();
- showApproved();
-}
-
-function reject(i){
- pending.splice(i,1);
- showPending();
-}
-
-function showApproved(){
- const area=document.getElementById("approved");
- area.innerHTML="";
- approved.forEach(v=>{
-  const title=document.createElement("p");
-  title.textContent=v.name+" - "+v.village;
-  const video=document.createElement("video");
-  video.src=v.url;
-  video.controls=true;
-  area.append(title,video);
- });
-}
-
-function tractorRequest(){
- const n=document.getElementById("tname").value.trim();
- const v=document.getElementById("tvillage").value.trim();
- const p=document.getElementById("phone").value.trim();
- const d=document.getElementById("details").value.trim();
- if(!n||!v||!p||!d){
-  alert("બધી વિગતો ભરો.");
-  return;
- }
- alert("વિગતો નોંધાઈ. ઓનલાઇન મોકલવા માટે સર્વર જોડવાનું બાકી છે.");
-}
+const companies=["Swaraj","John Deere","Mahindra","Sonalika","New Holland","Massey Ferguson","Eicher","Escorts Kubota","Kubota","Farmtrac","Powertrac","TAFE","VST","Indo Farm","ACE","Preet","Standard","Force","Captain","અન્ય / Other"];
+let user=JSON.parse(localStorage.getItem("nf_user")||"null"), posts=[], deliveries=[], tractors=[];
+let lang="gu";
+const guhi={
+tagline:["ખેડૂતનો સાથી • ખેતીનો વિકાસ","किसान का साथी • खेती का विकास"],welcome:["જય કિસાન 🚜","जय किसान 🚜"],heroText:["ખેડૂતો માટે એક નવી ડિજિટલ દુનિયા!","किसानों के लिए एक नई डिजिटल दुनिया!"],
+profileTitle:["👤 ખેડૂત લોગિન / પ્રોફાઇલ","👤 किसान लॉगिन / प्रोफाइल"],loginBtn:["લોગિન કરો","लॉगिन करें"],logoutBtn:["લોગઆઉટ","लॉगआउट"],uploadTitle:["🎥 વીડિયો અપલોડ કરો","🎥 वीडियो अपलोड करें"],uploadHelp:["લોગિન કર્યા પછી વીડિયો પસંદ કરો અને કંપની પસંદ કરો.","लॉगिन के बाद वीडियो और कंपनी चुनें।"],postBtn:["વીડિયો પોસ્ટ કરો","वीडियो पोस्ट करें"],feedTitle:["🌾 બધા વીડિયો","🌾 सभी वीडियो"],companyTitle:["🚜 ટ્રેક્ટર કંપની પ્રમાણે વીડિયો","🚜 ट्रैक्टर कंपनी के अनुसार वीडियो"],deliveryTitle:["🎉 Demo Delivery","🎉 डेमो डिलीवरी"],deliveryHelp:["નવા ટ્રેક્ટરની ડિલિવરીના ફોટા અથવા વીડિયો શેર કરો.","नए ट्रैक्टर की डिलीवरी की फोटो या वीडियो साझा करें।"],deliveryBtn:["ડિલિવરી પોસ્ટ કરો","डिलीवरी पोस्ट करें"],detailsTitle:["📋 Tractor Details","📋 ट्रैक्टर की जानकारी"],tractorBtn:["માહિતી ઉમેરો","जानकारी जोड़ें"],safetyTitle:["🛡️ સુરક્ષા અને ફરિયાદ","🛡️ सुरक्षा और शिकायत"],safetyText:["અયોગ્ય અથવા ખોટા કન્ટેન્ટની જાણ કરવા માટે જવાબદાર સંચાલકનો સંપર્ક કરો. જાહેર વીડિયો મૂકતા પહેલાં અન્ય લોકોની મંજૂરી લો.","गलत या अनुचित सामग्री की सूचना देने के लिए संचालक से संपर्क करें। दूसरों का वीडियो पोस्ट करने से पहले उनकी अनुमति लें।"]
+};
+function tr(k){return guhi[k]?.[lang==="gu"?0:1]||k}
+function setLanguage(){document.documentElement.lang=lang;Object.keys(guhi).forEach(k=>{let el=document.getElementById(k);if(el)el.textContent=tr(k)});document.getElementById("langBtn").textContent=lang==="gu"?"હિન્દી":"ગુજરાતી";document.querySelectorAll("nav a").forEach(a=>a.textContent=a.dataset[lang]);document.getElementById("uploadJump").textContent=lang==="gu"?"વીડિયો અપલોડ":"वीडियो अपलोड";document.getElementById("userName").placeholder=lang==="gu"?"ખેડૂતનું પૂરું નામ":"किसान का पूरा नाम";document.getElementById("userVillage").placeholder=lang==="gu"?"ગામનું નામ":"गाँव का नाम";document.getElementById("loginNote").textContent=lang==="gu"?"નામ અને ગામથી સરળ લોગિન. OTP નથી.":"नाम और गाँव से आसान लॉगिन। OTP नहीं है।";document.getElementById("companySelect").innerHTML=companies.map(c=>`<option>${c}</option>`).join("");}
+function toggleLang(){lang=lang==="gu"?"hi":"gu";setLanguage();renderProfile()}
+function loginUser(){let n=document.getElementById("userName").value.trim(),v=document.getElementById("userVillage").value.trim();if(!n||!v){alert(lang==="gu"?"નામ અને ગામ લખો.":"नाम और गाँव लिखें।");return}user={name:n,village:v};localStorage.setItem("nf_user",JSON.stringify(user));renderProfile()}
+function logoutUser(){user=null;localStorage.removeItem("nf_user");renderProfile()}
+function renderProfile(){document.getElementById("loginBox").classList.toggle("hidden",!!user);document.getElementById("profileBox").classList.toggle("hidden",!user);if(user)document.getElementById("profileInfo").textContent=`${user.name} • ${user.village}`}
+function addVideo(){if(!user){alert(lang==="gu"?"પહેલાં લોગિન કરો.":"पहले लॉगिन करें।");return}let f=document.getElementById("videoFile").files[0];if(!f){alert("વીડિયો પસંદ કરો.");return}if(f.size>100*1024*1024){alert("100 MB કરતાં નાનો વીડિયો પસંદ કરો.");return}posts.unshift({id:Date.now(),name:user.name,village:user.village,company:document.getElementById("companySelect").value,caption:document.getElementById("videoCaption").value,fileUrl:URL.createObjectURL(f),likes:0,comments:[],follows:0});document.getElementById("videoFile").value="";document.getElementById("videoCaption").value="";renderPosts()}
+function renderPosts(filter=""){let area=document.getElementById("feed");area.innerHTML="";let arr=posts.filter(p=>!filter||p.company===filter);if(!arr.length){area.textContent="હજુ કોઈ વીડિયો નથી.";return}arr.forEach(p=>{let d=document.createElement("div");d.className="card";let h=document.createElement("b");h.textContent=p.name+" • "+p.village;let tag=document.createElement("span");tag.className="tag";tag.textContent=p.company;let cap=document.createElement("p");cap.textContent=p.caption;let vid=document.createElement("video");vid.src=p.fileUrl;vid.controls=true;let actions=document.createElement("div");actions.className="row";let like=document.createElement("button");like.className="btn";like.textContent="❤️ Like "+p.likes;like.onclick=()=>{p.likes++;renderPosts(filter)};let follow=document.createElement("button");follow.className="btn";follow.textContent="➕ Follow";follow.onclick=()=>alert("Follow ડેમો: ઓનલાઇન એકાઉન્ટ સિસ્ટમ જોડ્યા પછી બધા ઉપકરણોમાં ગણતરી સાચવાશે.");let share=document.createElement("button");share.className="btn";share.textContent="શેર";share.onclick=()=>navigator.share?navigator.share({title:"NAGDEV FARM",text:p.name+" નો ટ્રેક્ટર વીડિયો"}):alert("આ વીડિયો શેર કરવા માટે ઓનલાઇન લિંક જરૂરી છે.");actions.append(like,follow,share);let cbox=document.createElement("input");cbox.placeholder="કોમેન્ટ લખો";let cb=document.createElement("button");cb.className="btn";cb.textContent="કોમેન્ટ";cb.onclick=()=>{if(!user){alert("કોમેન્ટ માટે લોગિન કરો.");return}if(cbox.value.trim()){p.comments.push(user.name+": "+cbox.value.trim());renderPosts(filter)}};let comments=document.createElement("div");p.comments.forEach(c=>{let x=document.createElement("div");x.className="comment";x.textContent=c;comments.append(x)});d.append(h,document.createTextNode(" "),tag,cap,vid,actions,cbox,cb,comments);area.append(d)})}
+function buildCompanies(){let g=document.getElementById("companyGrid");g.innerHTML="";companies.forEach(c=>{let b=document.createElement("button");b.className="tile";b.innerHTML="🚜 "+c+"<small>વીડિયો જુઓ</small>";b.onclick=()=>{document.getElementById("feedTitle").textContent=c+" વીડિયો";renderPosts(c);location.hash="videos"};g.append(b)})}
+function addDelivery(){if(!user){alert("પહેલાં લોગિન કરો.");return}let n=document.getElementById("deliveryFarmer").value.trim(),v=document.getElementById("deliveryVillage").value.trim(),m=document.getElementById("deliveryModel").value.trim(),f=document.getElementById("deliveryFile").files[0];if(!n||!v||!m||!f){alert("બધી વિગતો અને ફોટો/વીડિયો ભરો.");return}deliveries.unshift({n,v,m,url:URL.createObjectURL(f),type:f.type});renderDelivery()}
+function renderDelivery(){let a=document.getElementById("deliveryFeed");a.innerHTML="";deliveries.forEach(x=>{let d=document.createElement("div");d.className="card";let p=document.createElement("p");p.textContent=`${x.n} • ${x.v} • ${x.m}`;d.append(p);if(x.type.startsWith("video/")){let el=document.createElement("video");el.src=x.url;el.controls=true;d.append(el)}else{let el=document.createElement("img");el.src=x.url;el.style.width="100%";el.style.borderRadius="10px";d.append(el)}a.append(d)})}
+function addTractor(){let c=document.getElementById("tractorCompany").value.trim(),m=document.getElementById("tractorModel").value.trim(),hp=document.getElementById("tractorHp").value.trim();if(!c||!m){alert("કંપની અને મોડલ લખો.");return}tractors.unshift({c,m,hp,d:document.getElementById("tractorDrive").value,info:document.getElementById("tractorInfo").value});let a=document.getElementById("tractorFeed");a.innerHTML="";tractors.forEach(t=>{let d=document.createElement("div");d.className="card";d.textContent=`${t.c} ${t.m} • ${t.hp} HP • ${t.d} • ${t.info}`;a.append(d)})}
+setLanguage();buildCompanies();renderProfile();
 </script>
-
 </body>
 </html>
